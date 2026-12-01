@@ -80,7 +80,7 @@ def InsertMultipleMonsters():
 def InsertManyUserEnteredMonsters():
     try:
         pkey = 101
-        sql = 'insert into monsters values(?, ?, ?, ?)'
+        sql = 'insert into monsters (id, name, max_health, scariness) values(?, ?, ?, ?)'
         count = int(input("How many monsters: "))
         for i in range(count):
             name = input("Monster Name: ")
