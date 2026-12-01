@@ -77,11 +77,47 @@ def InsertMultipleMonsters():
         print("Many inserted")
     pass
 
+def InsertManyUserEnteredMonsters():
+    try:
+        pkey = 101
+        sql = 'insert into monsters values(?, ?, ?, ?)'
+        count = int(input("How many monsters: "))
+        for i in range(count):
+            name = input("Monster Name: ")
+            maxHealth = int(input("Max Health: "))
+            scariness = float(input("Scariness: "))
+            my_cursor.execute(sql, (pkey, name, maxHealth, scariness,))
+            pkey = pkey + 1
+            conn.commit()
+            pass
+        pass
+    
+    except Exception as err:
+        return False
+
+    return True
+
 def UpdateScariness():
     sql = 'update monsters set scariness = 1.0 where name = "Bob"'
     my_cursor.execute(sql)
     conn.commit()
     pass
+
+def UpdateParameterized() :
+    try:
+        print("--- Update a monster scariness by name ---")
+        # sql = 'Update monsters set scariness = %s where name = %s' # MySQL
+        sql = 'Update monsters set scariness = ? where name = ?'
+        name = input("Enter name: ")
+        scariness = float(input("Scariness: "))
+        val = (name, scariness)
+        my_cursor.execute(sql, val)
+        conn.commit()
+        pass
+    except Exception as err:
+        return False
+
+    return True
 
 def ReadRecords():
     sql = 'Select * from Monsters'
@@ -108,6 +144,18 @@ def DeleteByName() :
     conn.commit()
     pass
 
+def DeleteByParameterized():
+    try:
+        sql = 'Delete from monsters where name = ?'
+        name = input("Monster to delete: ")
+        my_cursor.execute(sql, (name,))
+        conn.commit()
+        pass
+    except Exception as err:
+        return False
+
+    return True
+
 def ClearTable() :
     sql = 'Delete from Monsters'
     my_cursor.execute(sql)
@@ -117,26 +165,68 @@ def ClearTable() :
 
     pass
 
+def CreateUsersTable():
+    my_cursor.execute("drop table if exists users")
+    my_cursor.execute("create table if not exists users(id int primary key, username varchar(200), password text)")
+    my_cursor.execute("insert into users (username, password) values ('admin', 'supersecret12345')")
+    my_cursor.execute("insert into users (username, password) values ('Bob', 'password')")
+    conn.commit()
+    pass
+
+
+def VulnerableLogin(username, password):
+    try:
+        sql = f"select * from users where username = '{username}' and password = '{password}'"
+        my_cursor.execute(sql)
+    except:
+        return None
+    return my_cursor.fetchone()
+
+def SecureLogin(username, password):
+    try:
+        sql = "select * from users where username = ? and password = ?"
+        my_cursor.execute(sql, (username, password,))
+    except:
+        return None
+    return my_cursor.fetchone()
+
+
 if __name__ == "__main__":
 
     ConnectToDatabase()
     CreateCursor()
 
+    CreateUsersTable()
+    # user = VulnerableLogin("admin", "supersecret12345")
+    # user = VulnerableLogin("admin' OR 1=1 --", "I don't care")
+    # user = SecureLogin("admin' OR 1=1 --", "I don't care")
+    user = SecureLogin("admin", "supersecret12345")
+
+    if user :
+        print(f"Success, logged in as {user}")
+        pass
+    else:
+        print(f"Attack Failed")
+
+
     # Only use these when working with MySQL
     # CreateDatabase()
     # UseDatabase()
-    CreateTable()
+    # CreateTable()
 
-    InsertOneMonster()
-    InsertMultipleMonsters()
+    # InsertOneMonster()
+    # InsertMultipleMonsters()
+    # # InsertManyUserEnteredMonsters()
 
-    UpdateScariness()
+    # # UpdateParameterized()
+    # # UpdateScariness()
+    # DeleteByParameterized()
 
-    ReadRecords()
-    # ReadAField()
+    # ReadRecords()
+    # # ReadAField()
 
-    DeleteByName()
-    ClearTable()
+    # DeleteByName()
+    # ClearTable()
 
     my_cursor.close()
     conn.close()
