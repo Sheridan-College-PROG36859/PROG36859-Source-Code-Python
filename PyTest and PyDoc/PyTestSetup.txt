@@ -1,0 +1,26 @@
+PyTest is the industry standard at this time. To setup you need to run the following commands:
+· Run Powershell as Administrator
+· .venv\Scripts\activate
+· pip install -U pytest
+· Verify it’s installed: pytest --version
+Pytest may be installed still but an env path may not be set check by running the following:
+· python -m pytest
+· You should see this at least
+· If you do then you can set your env variable:
+· C:\Users\USER\AppData\Local\Python\pythoncore-3.15-64\Scripts
+
+You can run the tests by one of the two ways:
+· pytest
+· python -m pytest
+
+Command line options
+-v:  verbose
+-q:  The -q/--quiet flag keeps the output brief in this and following examples. e.g., pytest -q <filename>
+-s:  Show Output, do not caputure this would be the prints
+-x:  Stop after first failure
+-k:  "expression" Only run tests that match expession (and fixtures)
+-rs: Show extra summary info for SKIPPED
+-r:  chars Show extra test summary info as specified by chars:
+        (f)ailed, (E)error, (s)skipped, (x)failed, (X)passed
+        (w)pytest-warnings (p)passed, (P)passed with output,
+        (a)all except pP.
