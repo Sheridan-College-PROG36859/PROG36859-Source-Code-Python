@@ -2,7 +2,7 @@
 # import mysql.connector
 import sqlite3
 
-def ConnectToDatabase() :
+def ConnectToDatabase() -> bool :
     global conn
     try:
         # conn = mysql.connector.connect(host="localhost", user="root", password="1234")
@@ -10,54 +10,62 @@ def ConnectToDatabase() :
         pass
     except Exception as err:
         print(err)
-        pass
+        return False
     else:
         print("Connected to database")
-    pass
+    return True
 
 def CreateCursor():
     global my_cursor
     my_cursor = conn.cursor() # creates a cursor from the connection
     pass
 
-def CreateDatabase():
+def CreateDatabase() -> bool :
     sql = 'create database if not exists prog36859'
     try:
         my_cursor.execute(sql)
         pass
     except Exception as err:
         print(err)
-        pass
+        return False
     else:
         print("Database is created or exists")
         pass
-    pass
+    return True
 
-def UseDatabase() :
-    sql = 'use prog36859'
-    my_cursor.execute(sql)
-    pass
+def UseDatabase() -> bool :
+    try:
+        sql = 'use prog36859'
+        my_cursor.execute(sql)
+    except Exception as err:
+        return False
+    return True
 
-def CreateTable():
+def CreateTable() -> bool :
     try:
         sql = 'create table if not exists Monsters (id int not null, name varchar(200), max_health int, scariness float(0))'
         my_cursor.execute(sql)
         pass
     except Exception as err:
         print(err)
-        pass
+        return False
     else:
         print("Table exists or was created")
         pass
-    pass
+    return True
+ 
+def InsertOneMonster() -> bool :
+    try:
+        sql = 'insert into monsters values(101, "Bob", 100, 9.6)'
+        my_cursor.execute(sql)
+        conn.commit()
+        pass
+    except Exception as err:
+        return False
+    return True
 
-def InsertOneMonster():
-    sql = 'insert into monsters values(101, "Bob", 100, 9.6)'
-    my_cursor.execute(sql)
-    conn.commit()
-    pass
 
-def InsertMultipleMonsters():
+def InsertMultipleMonsters() -> bool :
     records = [
         (202, "Fred", 90, 7.7),
         (303, "Mary", 95, 8.9),
@@ -72,12 +80,13 @@ def InsertMultipleMonsters():
         pass
     except Exception as err:
         print(err)
-        pass
+        return False
     else:
         print("Many inserted")
-    pass
+    return True
 
-def InsertManyUserEnteredMonsters():
+
+def InsertManyUserEnteredMonsters() -> bool :
     try:
         pkey = 101
         sql = 'insert into monsters (id, name, max_health, scariness) values(?, ?, ?, ?)'
@@ -91,19 +100,21 @@ def InsertManyUserEnteredMonsters():
             conn.commit()
             pass
         pass
-    
     except Exception as err:
         return False
-
     return True
 
-def UpdateScariness():
-    sql = 'update monsters set scariness = 1.0 where name = "Bob"'
-    my_cursor.execute(sql)
-    conn.commit()
-    pass
+def UpdateScariness() -> bool :
+    try:
+        sql = 'update monsters set scariness = 1.0 where name = "Bob"'
+        my_cursor.execute(sql)
+        conn.commit()
+        pass
+    except Exception as err:
+        return False
+    return True
 
-def UpdateParameterized() :
+def UpdateParameterized() -> bool :
     try:
         print("--- Update a monster scariness by name ---")
         # sql = 'Update monsters set scariness = %s where name = %s' # MySQL
@@ -116,35 +127,44 @@ def UpdateParameterized() :
         pass
     except Exception as err:
         return False
-
     return True
 
-def ReadRecords():
-    sql = 'Select * from Monsters'
-    my_cursor.execute(sql)
-    results = my_cursor.fetchall()
-
-    # print(results)
-    for r in results:
-        print(r)
+def ReadRecords() -> bool :
+    try:
+        sql = 'Select * from Monsters'
+        my_cursor.execute(sql)
+        results = my_cursor.fetchall()
+        for r in results:
+            print(r)
+            pass
         pass
-    pass
+    except Exception as err:
+        return False
+    return True
 
-def ReadAField():
-    sql = 'Select * from Monsters'
-    my_cursor.execute(sql)
-    results = my_cursor.fetchall()
-    for row in results:
-        print(row[1])
-    pass
+def ReadAField() -> bool :
+    try:
+        sql = 'Select * from Monsters'
+        my_cursor.execute(sql)
+        results = my_cursor.fetchall()
+        for row in results:
+            print(row[1])
+        pass
+    except Exception as err:
+        return False
+    return True
 
-def DeleteByName() :
-    sql = 'Delete from monsters where name = "Bob"'
-    my_cursor.execute(sql)
-    conn.commit()
-    pass
+def DeleteByName() -> bool :
+    try:
+        sql = 'Delete from monsters where name = "Bob"'
+        my_cursor.execute(sql)
+        conn.commit()
+        pass
+    except Exception as err:
+        return False
+    return True
 
-def DeleteByParameterized():
+def DeleteByParameterized() -> bool :
     try:
         sql = 'Delete from monsters where name = ?'
         name = input("Monster to delete: ")
@@ -153,17 +173,17 @@ def DeleteByParameterized():
         pass
     except Exception as err:
         return False
-
     return True
 
-def ClearTable() :
-    sql = 'Delete from Monsters'
-    my_cursor.execute(sql)
-    conn.commit()
-
-    print("Bye Bob")
-
-    pass
+def ClearTable() -> bool :
+    try:
+        sql = 'Delete from Monsters'
+        my_cursor.execute(sql)
+        conn.commit()
+        pass
+    except Exception as err:
+        return False
+    return True
 
 def CreateUsersTable():
     my_cursor.execute("drop table if exists users")
@@ -172,7 +192,6 @@ def CreateUsersTable():
     my_cursor.execute("insert into users (username, password) values ('Bob', 'password')")
     conn.commit()
     pass
-
 
 def VulnerableLogin(username, password):
     try:
@@ -212,21 +231,21 @@ if __name__ == "__main__":
     # Only use these when working with MySQL
     # CreateDatabase()
     # UseDatabase()
-    # CreateTable()
 
-    # InsertOneMonster()
-    # InsertMultipleMonsters()
+    CreateTable()
+    InsertOneMonster()
+    InsertMultipleMonsters()
     # # InsertManyUserEnteredMonsters()
 
     # # UpdateParameterized()
     # # UpdateScariness()
     # DeleteByParameterized()
 
-    # ReadRecords()
+    ReadRecords()
     # # ReadAField()
 
     # DeleteByName()
-    # ClearTable()
+    ClearTable()
 
     my_cursor.close()
     conn.close()
