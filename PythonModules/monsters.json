@@ -1,0 +1,56 @@
+[
+    {
+        "id": 301,
+        "name": "Shadow Stalker",
+        "maxHealth": 250,
+        "scariness": 8.0
+    },
+    {
+        "id": 302,
+        "name": "Crypt Crawler",
+        "maxHealth": 180,
+        "scariness": 7.5
+    },
+    {
+        "id": 303,
+        "name": "Abyssal Horror",
+        "maxHealth": 600,
+        "scariness": 10.0
+    },
+    {
+        "id": 304,
+        "name": "Bone Golem",
+        "maxHealth": 450,
+        "scariness": 8.2
+    },
+    {
+        "id": 305,
+        "name": "Vampire Lord",
+        "maxHealth": 500,
+        "scariness": 9.1
+    },
+    {
+        "id": 306,
+        "name": "Frost Wraith",
+        "maxHealth": 300,
+        "scariness": 7.3
+    },
+    {
+        "id": 307,
+        "name": "Toxic Slime",
+        "maxHealth": 150,
+        "scariness": 4.2
+    },
+    {
+        "id": 308,
+        "name": "Goblin Raider",
+        "maxHealth": 120,
+        "scariness": 3.5
+    },
+    {
+        "id": 309,
+        "name": "Stone Troll",
+        "maxHealth": 550,
+        "scariness": 8.0
+    }
+]
