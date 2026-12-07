@@ -29,3 +29,8 @@ def test_MonsterName(my_monster):
 def test_MonsterNameAndAlive(my_monster):
     assert my_monster.isAlive() == True
     assert my_monster.getName() == "Bob"
+
+
+if __name__ == "__main__":
+    print('Hello')
+    pass

@@ -1,17 +1,20 @@
 PyTest is the industry standard at this time. To setup you need to run the following commands:
-· Run Powershell as Administrator
-· .venv\Scripts\activate
+· From VS Code Terminal, run the following command
 · pip install -U pytest
-· Verify it’s installed: pytest --version
-Pytest may be installed still but an env path may not be set check by running the following:
-· python -m pytest
-· You should see this at least
-· If you do then you can set your env variable:
-· C:\Users\USER\AppData\Local\Python\pythoncore-3.15-64\Scripts
 
-You can run the tests by one of the two ways:
-· pytest
+If there is an error message about pip not found you need to install python (not from the
+VS Code extension)
+· https://www.python.org/downloads/
+· select the PATH option at the bottom
+· run as admin optional
+· restart VSCode
+
+Pytest may be installed still but an env path may not be set check by running the following:
+· python -m pytest --version
+
+You can run PyTest by one of the two ways (first is recommended for this class):
 · python -m pytest
+· pytest
 
 Command line options
 -v:  verbose
