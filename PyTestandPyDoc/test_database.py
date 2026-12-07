@@ -13,7 +13,6 @@ def test_CreateTable():
     assert PythonDatabase.CreateTable() == True
 
 def test_InsertManyUserEnteredMonsters(monkeypatch):
-    # monkeypatch.setattr("builtins.input", lambda _:"Bob") # One
     inputs = iter(["1", "Bob", "100", "9.5"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
     assert PythonDatabase.InsertManyUserEnteredMonsters() == True   
